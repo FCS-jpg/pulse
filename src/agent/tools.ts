@@ -26,7 +26,7 @@ function isBlocked(command: string): boolean {
   return SHELL_BLOCKLIST.some(pattern => lower.includes(pattern));
 }
 
-const READ_FILE_MAX_BYTES = 100 * 1024; // 100 KB
+const READ_FILE_MAX_BYTES = 8 * 1024; // 8 KB — keeps token usage within Groq free limits
 const LIST_DIR_DEPTH = 2;
 const SHELL_TIMEOUT_MS = 60_000;
 const SHELL_MAX_OUTPUT_CHARS = 10_000;

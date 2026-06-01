@@ -82,9 +82,11 @@ export async function runAgentLoop(
   }
 
   const systemPrompt = buildSystemPrompt(projectMemory);
+  // Keep last 6 messages to stay within Groq's free-tier token limits
+  const trimmedHistory = history.slice(-6);
   const messages: Message[] = [
     { role: 'system', content: systemPrompt },
-    ...history,
+    ...trimmedHistory,
     { role: 'user', content: userMessage },
   ];
 

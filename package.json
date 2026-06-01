@@ -4,15 +4,15 @@
   "description": "The free AI coding agent. No API costs, ever.",
   "type": "module",
   "bin": {
-    "pulse": "./dist/index.cjs"
+    "pulse": "./dist/index.js"
   },
-  "main": "./dist/index.cjs",
+  "main": "./dist/index.js",
   "scripts": {
-    "build": "tsup src/index.ts --format cjs --dts",
+    "build": "tsup",
     "dev": "tsx src/index.ts",
     "test": "vitest run",
     "test:watch": "vitest",
-    "prepare": "tsup src/index.ts --format cjs --dts"
+    "prepare": "tsup"
   },
   "dependencies": {
     "ink": "^4.4.1",

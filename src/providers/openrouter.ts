@@ -1,7 +1,7 @@
 import type { ModelId } from './models.js';
 import { MODEL_PRIORITY } from './models.js';
 
-const OPENROUTER_BASE = 'https://openrouter.ai/api/v1';
+const OPENROUTER_BASE = 'https://api.groq.com/openai/v1';
 
 export interface ToolDefinition {
   type: 'function';
@@ -114,6 +114,7 @@ export async function callOpenRouter(
     tools: tools.length > 0 ? tools : undefined,
     tool_choice: tools.length > 0 ? 'auto' : undefined,
     stream: !!onToken,
+    max_tokens: 1024,
   });
 
   let res: Response;
@@ -123,8 +124,6 @@ export async function callOpenRouter(
       headers: {
         'Authorization': `Bearer ${apiKey}`,
         'Content-Type': 'application/json',
-        'HTTP-Referer': 'https://github.com/pulse-agent/pulse',
-        'X-Title': 'Pulse',
       },
       body,
     });
